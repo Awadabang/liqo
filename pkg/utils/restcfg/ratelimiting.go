@@ -51,7 +51,11 @@ func InitFlags(flagset *pflag.FlagSet) {
 // SetRateLimiter configures the rate limiting parameters of the given rest configuration
 // to the values obtained from the command line parameters.
 func SetRateLimiter(cfg *rest.Config) *rest.Config {
-	return SetRateLimiterWithCustomParameters(cfg, timeout, float32(qps), int(burst))
+	t := timeout
+	if t == DefaultClientTimeout {
+		t = cfg.Timeout
+	}
+	return SetRateLimiterWithCustomParameters(cfg, t, float32(qps), int(burst))
 }
 
 // SetRateLimiterWithCustomParameters configures the rate limiting parameters of the given rest configuration.

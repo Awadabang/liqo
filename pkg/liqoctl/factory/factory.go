@@ -235,6 +235,8 @@ func (f *Factory) Initialize(opts ...Options) (err error) {
 		return err
 	}
 	restcfg.SetRateLimiter(f.RESTConfig)
+	f.Printer.Verbosef("Kubernetes API Server: %s", f.RESTConfig.Host)
+	f.Printer.Verbosef("Kubernetes client request timeout: %s", f.RESTConfig.Timeout)
 
 	restMapper, err := f.factory.ToRESTMapper()
 	if err != nil {

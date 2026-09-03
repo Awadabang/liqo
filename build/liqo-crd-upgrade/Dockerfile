@@ -1,4 +1,4 @@
-FROM alpine/k8s:1.31.3
+FROM hub.ylcr.io/alpine/k8s:1.31.3
 
 # Copy CRD files
 COPY deployments/liqo/charts/liqo-crds/crds/*.yaml /crds/

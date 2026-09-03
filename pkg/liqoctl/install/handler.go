@@ -87,6 +87,7 @@ type CommonOptions struct {
 	tmpDir               string
 
 	DryRun           bool
+	SkipCRDs         bool
 	OnlyOutputValues bool
 	ValuesPath       string
 
@@ -320,6 +321,7 @@ func (o *Options) installOrUpdate(ctx context.Context, rawValues string, s *pter
 
 		Namespace:       o.LiqoNamespace,
 		CreateNamespace: true,
+		SkipCRDs:        o.SkipCRDs,
 		UpgradeCRDs:     true,
 		ValuesYaml:      rawValues,
 

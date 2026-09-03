@@ -1,6 +1,6 @@
 
 # syntax=docker/dockerfile:1
-FROM alpine:3.24.3
+FROM hub.ylcr.io/library/alpine:3.24.3
 ARG COMPONENT
 ARG TARGETARCH
 

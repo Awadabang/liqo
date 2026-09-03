@@ -151,6 +151,7 @@ func newInstallCommand(ctx context.Context, f *factory.Factory) *cobra.Command {
 	cmd.PersistentFlags().StringVar(&options.ValuesPath, "dump-values-path", "",
 		"The path where the generated values file is saved (only in case --only-output-values is set). Default: './values.yaml'")
 	cmd.PersistentFlags().BoolVar(&options.DryRun, "dry-run", false, "Simulate the installation process (default false)")
+	cmd.PersistentFlags().BoolVar(&options.SkipCRDs, "skip-crds", false, "Skip the installation and upgrade of CRDs (default false)")
 
 	cmd.PersistentFlags().DurationVar(&options.Timeout, "timeout", 10*time.Minute,
 		"The timeout for the completion of the installation process")

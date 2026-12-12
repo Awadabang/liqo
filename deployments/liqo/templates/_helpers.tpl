@@ -24,10 +24,25 @@ If release name contains chart name it will be used as a full name.
 {{- end }}
 
 {{/*
+Create the version used by the chart label and the app version label. Differently
+from "liqo.version", it ignores the per-component image version, so that overriding
+an image tag does not change the labels of the resources.
+*/}}
+{{- define "liqo.labelVersion" -}}
+{{- if .Values.tag }}
+{{- .Values.tag }}
+{{- else if .Chart.AppVersion }}
+{{- .Chart.AppVersion }}
+{{- else }}
+{{- .Chart.Version }}
+{{- end }}
+{{- end }}
+
+{{/*
 Create chart name and version as used by the chart label.
 */}}
 {{- define "liqo.chart" -}}
-{{- printf "%s-%s" .Chart.Name (include "liqo.version" .) | replace "+" "_" | trunc 63 | trimSuffix "-" }}
+{{- printf "%s-%s" .Chart.Name (include "liqo.labelVersion" .) | replace "+" "_" | trunc 63 | trimSuffix "-" }}
 {{- end }}
 
 {{/*
@@ -64,7 +79,7 @@ Common labels
 {{- define "liqo.labels" -}}
 {{ include "liqo.selectorLabels" . }}
 helm.sh/chart: {{ quote (include "liqo.chart" .) }}
-app.kubernetes.io/version: {{ quote (include "liqo.version" .) }}
+app.kubernetes.io/version: {{ quote (include "liqo.labelVersion" .) }}
 app.kubernetes.io/managed-by: {{ quote .Release.Service }}
 {{- end }}
 
@@ -94,7 +109,7 @@ Common Labels for Gateway Templates
 {{- define "liqo.labelsTemplate" -}}
 {{ include "liqo.selectorTemplate" . }}
 helm.sh/chart: {{ quote (include "liqo.chart" .) }}
-app.kubernetes.io/version: {{ quote (include "liqo.version" .) }}
+app.kubernetes.io/version: {{ quote (include "liqo.labelVersion" .) }}
 {{- if and .isGwTemplate (eq (int .Values.networking.gatewayTemplates.replicas) 1) }}
 networking.liqo.io/active: "true"
 {{- end }}
